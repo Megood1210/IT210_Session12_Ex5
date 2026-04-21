@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm bác sĩ</title>
+</head>
+<body>
+
+<h2>Thêm bác sĩ</h2>
+
+<form th:action="@{/doctors/add}" method="post">
+    ID: <input type="text" name="id"/><br><br>
+    Tên: <input type="text" name="name"/><br><br>
+    Chuyên khoa: <input type="text" name="specialty"/><br><br>
+    Kinh nghiệm: <input type="number" name="experience"/><br><br>
+    SĐT: <input type="text" name="phone"/><br><br>
+    Địa chỉ: <input type="text" name="address"/><br><br>
+    Ngày vào làm: <input type="date" name="joinDate"/><br><br>
+
+    Avatar (tên file): <input type="text" name="avatar" placeholder="vd: a.png"/><br><br>
+
+    <button type="submit">Thêm</button>
+</form>
+
+<br>
+<a href="/med-manager/doctors">Quay lại</a>
+
+</body>
+</html>

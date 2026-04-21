@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctors</title>
+</head>
+<body>
+
+<h2 th:text="${hospital}"></h2>
+
+<a href="/med-manager/doctors/add">Thêm bác sĩ</a>
+
+<form action="/med-manager/doctors/search">
+    <input type="text" name="phone" placeholder="Nhập SĐT">
+    <button>Tìm</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Ảnh</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td>
+            <img th:src="@{/images/{img}(img=${d.avatar})}" width="80"/>
+        </td>
+        <td>
+            <a th:href="@{/doctors/edit/{id}(id=${d.id})}">Sửa</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
